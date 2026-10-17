@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace NGC\Extensions;
 
-use Script;
-use Toolkit;
 use finfo;
 use GdImage;
 use Imagick;
@@ -33,10 +31,10 @@ class MediaFunctions {
 	use MediaDictionary;
 
 	/**
-	 * The core toolkit or script instance.
-	 * @var Toolkit|Script
+	 * The core Toolkit instance.
+	 * @var object
 	 */
-	private Toolkit|Script $core;
+	private object $core;
 
 	/**
 	 * Mime types data cache
@@ -53,11 +51,10 @@ class MediaFunctions {
 	/**
 	 * Constructor for MediaFunctions.
 	 * Initializes the core toolkit/script and opens the fileinfo resource for MIME type detection.
-	 * @param Toolkit|Script $core The core Toolkit or Script instance.
+	 * @param object $core The core Toolkit instance.
 	 */
-	public function __construct(Toolkit|Script $core){
+	public function __construct(object $core){
 		$this->core = $core;
-		$this->file_info = \finfo_open(FILEINFO_MIME_TYPE, $this->core->get_resource("magic.text"));
 	}
 
 	/**
@@ -69,12 +66,21 @@ class MediaFunctions {
 	}
 
 	/**
+	 * Set file info magic database.
+	 * @param string $path Magic database path.
+	 * @return void
+	 */
+	public function set_file_info(string $path) : void {
+		$this->file_info = \finfo_open(FILEINFO_MIME_TYPE, $path);
+	}
+
+	/**
 	 * Retrieves the MIME type of a file from its path.
 	 * @param string $path The path to the file.
 	 * @return string|false The MIME type of the file, or false if the file does not exist or an error occurs.
 	 */
 	public function get_mime_type(string $path) : string|false {
-		if(!\file_exists($path)) return false;
+		if(!\file_exists($path) || \is_null($this->file_info)) return false;
 		try {
 			$mime_type = @\finfo_file($this->file_info, $path);
 		}
@@ -90,6 +96,7 @@ class MediaFunctions {
 	 * @return string|false The MIME type of the content, or false if an error occurs.
 	 */
 	public function get_string_mime_type(string $content) : string|false {
+		if(\is_null($this->file_info)) return false;
 		try {
 			$mime_type = @\finfo_buffer($this->file_info, $content);
 		}
@@ -496,7 +503,13 @@ class MediaFunctions {
 			$stereo_mode = "tb";
 		} elseif(\str_contains($name, '_360')){
 			$screen_type = "360";
-			$stereo_mode = (\str_contains($name, '_SBS_')) ? "sbs" : "off";
+			if(\str_contains($name, '_SBS_')){
+				$stereo_mode = "sbs";
+			} elseif(\str_contains($name, '_TB_')){
+				$stereo_mode = "tb";
+			} else {
+				$stereo_mode = "off";
+			}
 		} else {
 			$screen_type = "flat";
 			$stereo_mode = "off";
@@ -905,7 +918,8 @@ class MediaFunctions {
 			$img->clear();
 			$img->destroy();
 			return true;
-		} catch(ImagickException $e){
+		}
+		catch(ImagickException $e){
 			return false;
 		}
 	}

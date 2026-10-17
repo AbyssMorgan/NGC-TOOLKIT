@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -23,16 +23,16 @@ use NGC\Core\IniFile;
 class AppStorage {
 
 	/**
-	 * The core toolkit or script instance.
-	 * @var Toolkit|Script
+	 * The core Toolkit instance.
+	 * @var object
 	 */
-	private Toolkit|Script $core;
+	private object $core;
 
 	/**
 	 * Constructs a new AppStorage instance.
-	 * @param Toolkit|Script $core The core Toolkit or Script instance providing application context.
+	 * @param object $core The core Toolkit instance providing application context.
 	 */
-	public function __construct(Toolkit|Script $core){
+	public function __construct(object $core){
 		$this->core = $core;
 	}
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -279,21 +279,21 @@ final class FileFunctions {
 		switch($params['mode']){
 			case '0': {
 				$this->core->print_help([
-					"Creating single file of size ".$this->core->format_bytes($bytes, 0, false)
+					"Creating single file of size ".$this->core->format_bytes($bytes, 0, false),
 				]);
 				$per_file_size = $bytes;
 				break;
 			}
 			case '1': {
 				$this->core->print_help([
-					"Creating $quantity files of size ".$this->core->format_bytes($bytes, 0, false)." in total ".$this->core->format_bytes($bytes * $quantity, 0, false)
+					"Creating $quantity files of size ".$this->core->format_bytes($bytes, 0, false)." in total ".$this->core->format_bytes($bytes * $quantity, 0, false),
 				]);
 				$per_file_size = $bytes;
 				break;
 			}
 			case '2': {
 				$this->core->print_help([
-					"Creating $quantity files of size ".$this->core->format_bytes(\intval(\floor($bytes / $quantity)), 0, false)." in total ".$this->core->format_bytes($bytes, 0, false)
+					"Creating $quantity files of size ".$this->core->format_bytes(\intval(\floor($bytes / $quantity)), 0, false)." in total ".$this->core->format_bytes($bytes, 0, false),
 				]);
 				$per_file_size = \intval(\floor($bytes / $quantity));
 				break;

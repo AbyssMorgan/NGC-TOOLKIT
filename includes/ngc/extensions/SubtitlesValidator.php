@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -22,16 +22,16 @@ use Toolkit;
 class SubtitlesValidator {
 
 	/**
-	 * The core toolkit or script instance.
-	 * @var Toolkit|Script
+	 * The core Toolkit instance.
+	 * @var object
 	 */
-	private Toolkit|Script $core;
+	private object $core;
 
 	/**
 	 * Constructor for the SubtitlesValidator.
-	 * @param Toolkit|Script $core The core toolkit or script instance.
+	 * @param object $core The core Toolkit instance.
 	 */
-	public function __construct(Toolkit|Script $core){
+	public function __construct(object $core){
 		$this->core = $core;
 	}
 

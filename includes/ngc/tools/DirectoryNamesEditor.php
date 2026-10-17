@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -315,7 +315,7 @@ final class DirectoryNamesEditor {
 				goto set_keyword_file;
 			}
 			while(($line = \fgets($fp)) !== false){
-				$line = $this->core->normalize_text($line);
+				$line = $this->core->normalize_text(\trim($line, "\r\n"));
 				if(empty(\trim($line))) continue;
 				\array_push($keywords, $line);
 			}
@@ -335,8 +335,7 @@ final class DirectoryNamesEditor {
 				if(!\file_exists($file)) continue 1;
 				$name = $this->core->normalize_text(\pathinfo($file, PATHINFO_BASENAME));
 				foreach($keywords as $keyword){
-					$keyword = \preg_quote($keyword, '/');
-					$name = \preg_replace("/$keyword/u", '', $name);
+					$name = \str_replace($keyword, '', $name);
 				}
 				$name = \trim($name);
 				$new_name = $this->core->get_path(\pathinfo($file, PATHINFO_DIRNAME)."/$name");
@@ -456,7 +455,7 @@ final class DirectoryNamesEditor {
 		$errors = 0;
 		while(($line = \fgets($fp)) !== false){
 			$i++;
-			$line = \trim($this->core->normalize_text($line));
+			$line = $this->core->normalize_text(\trim($line, "\r\n"));
 			if(empty($line)) continue;
 			$replace = $this->core->parse_input_path($line, false);
 			if(!isset($replace[0]) || !isset($replace[1]) || isset($replace[2])){
@@ -487,9 +486,7 @@ final class DirectoryNamesEditor {
 				if(!\file_exists($file)) continue 1;
 				$name = $this->core->normalize_text(\pathinfo($file, PATHINFO_BASENAME));
 				foreach($replacements as $from => $to){
-					$from = \preg_quote($from, '/');
-					$to = \preg_quote($to, '/');
-					$name = \preg_replace("/$from/u", $to, $name);
+					$name = \str_replace($from, $to, $name);
 				}
 				$name = \trim($name);
 				$new_name = $this->core->get_path(\pathinfo($file, PATHINFO_DIRNAME)."/$name");

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -79,7 +79,7 @@ final class FileEditor {
 		$errors = 0;
 		while(($line = \fgets($fp)) !== false){
 			$i++;
-			$line = \trim($this->core->normalize_text($line));
+			$line = $this->core->normalize_text(\trim($line, "\r\n"));
 			if(empty($line)) continue;
 			$replace = $this->core->parse_input_path($line, false);
 			if(!isset($replace[0]) || !isset($replace[1]) || isset($replace[2])){
@@ -112,9 +112,7 @@ final class FileEditor {
 					$content = $this->core->normalize_text(\file_get_contents($file), false);
 					$new_content = $content;
 					foreach($replacements as $from => $to){
-						$from = \preg_quote($from, '/');
-						$to = \preg_quote($to, '/');
-						$new_content = \preg_replace("/$from/u", $to, $new_content);
+						$new_content = \str_replace($from, $to, $new_content);
 					}
 					$changed = $content != $new_content;
 					unset($content);
@@ -160,7 +158,7 @@ final class FileEditor {
 			goto set_keyword_file;
 		}
 		while(($line = \fgets($fp)) !== false){
-			$line = $this->core->normalize_text($line);
+			$line = $this->core->normalize_text(\trim($line, "\r\n"));
 			if(empty(\trim($line))) continue;
 			\array_push($keywords, $line);
 		}
@@ -181,8 +179,7 @@ final class FileEditor {
 					$content = $this->core->normalize_text(\file_get_contents($file), false);
 					$new_content = $content;
 					foreach($keywords as $keyword){
-						$keyword = \preg_quote($keyword, '/');
-						$new_content = \preg_replace("/$keyword/u", '', $new_content);
+						$new_content = \str_replace($keyword, '', $new_content);
 					}
 					$changed = ($content != $new_content);
 					unset($content);

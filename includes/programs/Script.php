@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -22,7 +22,7 @@ final class Script extends Core {
 	public string $app_data;
 	public bool $abort = false;
 	public string $app_name = "NGC-TOOLKIT";
-	public string $version = "2.9.3";
+	public string $version = "2.9.4";
 	public AppStorage $storage;
 	public MediaFunctions $media;
 	public string $script;
@@ -81,6 +81,7 @@ final class Script extends Core {
 		$this->config = new IniFile($path_config_toolkit, true);
 		$this->storage = new AppStorage($this);
 		$this->media = new MediaFunctions($this);
+		$this->media->set_file_info($this->get_resource("magic.text"));
 
 		foreach($config_default->get_all() as $key => $value){
 			if(!$this->config->is_set($key)){

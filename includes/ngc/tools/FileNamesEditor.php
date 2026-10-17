@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -1068,7 +1068,7 @@ final class FileNamesEditor {
 				goto set_keyword_file;
 			}
 			while(($line = \fgets($fp)) !== false){
-				$line = $this->core->normalize_text($line);
+				$line = $this->core->normalize_text(\trim($line, "\r\n"));
 				if(empty(\trim($line))) continue;
 				\array_push($keywords, $line);
 			}
@@ -1088,8 +1088,7 @@ final class FileNamesEditor {
 				if(!\file_exists($file)) continue 1;
 				$name = $this->core->normalize_text(\pathinfo($file, PATHINFO_FILENAME));
 				foreach($keywords as $keyword){
-					$keyword = \preg_quote($keyword, '/');
-					$name = \preg_replace("/$keyword/u", '', $name);
+					$name = \str_replace($keyword, '', $name);
 				}
 				$name = \trim($name);
 				$new_name = $this->core->get_path(\pathinfo($file, PATHINFO_DIRNAME)."/$name.".$this->core->get_extension($file));
@@ -1216,7 +1215,7 @@ final class FileNamesEditor {
 		$errors = 0;
 		while(($line = \fgets($fp)) !== false){
 			$i++;
-			$line = \trim($this->core->normalize_text($line));
+			$line = $this->core->normalize_text(\trim($line, "\r\n"));
 			if(empty($line)) continue;
 			$replace = $this->core->parse_input_path($line, false);
 			if(!isset($replace[0]) || !isset($replace[1]) || isset($replace[2])){
@@ -1233,7 +1232,7 @@ final class FileNamesEditor {
 		if($errors > 0){
 			if(!$this->core->get_confirm("Errors detected, continue with valid replacement (Y/N): ")) goto set_keyword_file;
 		}
-
+		
 		$this->core->setup_folders($folders);
 		$errors = 0;
 		$this->core->set_errors($errors);
@@ -1247,9 +1246,7 @@ final class FileNamesEditor {
 				if(!\file_exists($file)) continue 1;
 				$name = $this->core->normalize_text(\pathinfo($file, PATHINFO_FILENAME));
 				foreach($replacements as $from => $to){
-					$from = \preg_quote($from, '/');
-					$to = \preg_quote($to, '/');
-					$name = \preg_replace("/$from/u", $to, $name);
+					$name = \str_replace($from, $to, $name);
 				}
 				$name = \trim($name);
 				$new_name = $this->core->get_path(\pathinfo($file, PATHINFO_DIRNAME)."/$name.".$this->core->get_extension($file));

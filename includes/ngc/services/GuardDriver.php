@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -214,7 +214,7 @@ class GuardDriver {
 					try {
 						$hash = \strtoupper(\hash_file('md5', $file));
 					}
-					catch (Exception $e){
+					catch(Exception $e){
 						$hash = "#UNKNOWN";
 					}
 					if($this->data[$key][$file_name] != $hash){
@@ -268,7 +268,7 @@ class GuardDriver {
 				try {
 					$hash = \strtoupper(\hash_file('md5', $file));
 				}
-				catch (Exception $e){
+				catch(Exception $e){
 					$hash = "#UNKNOWN";
 				}
 				if($this->data[$key][$file_name] != $hash){

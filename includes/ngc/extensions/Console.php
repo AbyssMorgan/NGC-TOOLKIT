@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -22,10 +22,10 @@ use Toolkit;
 class Console {
 
 	/**
-	 * The core toolkit or script instance.
-	 * @var Toolkit|Script
+	 * The core Toolkit instance.
+	 * @var object
 	 */
-	private Toolkit|Script $core;
+	private object $core;
 
 	/**
 	 * Path of script that execute
@@ -41,9 +41,9 @@ class Console {
 
 	/**
 	 * Constructor for the Console class.
-	 * @param Toolkit|Script $core
+	 * @param object $core
 	 */
-	public function __construct(Toolkit|Script $core){
+	public function __construct(object $core){
 		$this->core = $core;
 	}
 

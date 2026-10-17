@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.3 – Component
+ * NGC-TOOLKIT v2.9.4 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -1116,7 +1116,7 @@ final class MySQLTools {
 		if($save_output){
 			$this->core->write_data([
 				"Query results for: ".$ini->get('DB_HOST').":".$ini->get('DB_PORT')."@".$ini->get('DB_USER'),
-				""
+				"",
 			]);
 		}
 
@@ -1147,7 +1147,7 @@ final class MySQLTools {
 			if($save_output){
 				$this->core->write_data([
 					$query,
-					""
+					"",
 				]);
 			}
 			$sth = $db->query($query);
@@ -1294,8 +1294,14 @@ final class MySQLTools {
 				return false;
 			}
 		}
+
+		$args = [];
+		if($mx > 0){
+			$args[] = "-m0=$m0 -md=$md -mfb=$mfb -ms=$ms";
+		}
+		$arguments = implode(" ", $args);
 		
-		$this->core->exec("7z", "a -m0=$m0 -mx=$mx -md=$md -mfb=$mfb -ms=$ms -mmt=$mmt -t$extension \"$file_temp\" \"$sql\"");
+		$this->core->exec("7z", "a -mx=$mx $arguments -mmt=$mmt -t$extension \"$file_temp\" \"$sql\"");
 		$this->core->echo();
 
 		if(\file_exists($file_temp)){
