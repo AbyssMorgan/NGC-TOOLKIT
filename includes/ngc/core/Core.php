@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.4 - Component
+ * NGC-TOOLKIT v3.0.0 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace NGC\Core;
 
+use Throwable;
 use Normalizer;
 use Exception;
 use FilesystemIterator;
@@ -1212,7 +1213,7 @@ class Core {
 	public function get_input_password(string $message) : string {
 		echo $message;
 		if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
-			$color = $this->config->get('COLOR');
+			$color = '07';
 			$this->set_console_color(\substr($color, 0, 1).\substr($color, 0, 1));
 			$password = \readline();
 			$this->set_console_color($color);
@@ -1898,7 +1899,7 @@ class Core {
 	 * @return bool True on success, false if the color code is invalid.
 	 */
 	public function set_console_color(string $color_code) : bool {
-		if($color_code == "XX") $color_code = $this->config->get('COLOR');
+		if($color_code == "XX") $color_code = '07';
 		if(!\preg_match('/^[0-9A-Fa-f]{2}$/', $color_code)) return false;
 		echo $this->convert_color_to_ansi($color_code);
 		return true;
@@ -2153,6 +2154,38 @@ class Core {
 			$text = \preg_replace('/^\xEF\xBB\xBF/u', '', $text);
 		}
 		return Normalizer::normalize($text, Normalizer::FORM_C);
+	}
+
+	/**
+	 * Format trace data.
+	 * @param Throwable $exception
+	 * @return string
+	 */
+	public function format_trace(Throwable $exception) : string {
+		$trace = $exception->getTrace();
+		$output = [];
+		foreach($trace as $frame){
+			$call = '';
+			if(isset($frame['class'])){
+				$call .= $frame['class'].($frame['type'] ?? '');
+			}
+			$call .= $frame['function'] ?? '';
+			if($call == 'eval') continue;
+			$args = [];
+			foreach($frame['args'] ?? [] as $arg){
+				if(\is_string($arg)){
+					$args[] = "'$arg'";
+				} elseif(\is_object($arg)){
+					$args[] = 'Object('.\get_class($arg).')';
+				} elseif(\is_array($arg)){
+					$args[] = 'Array';
+				} else {
+					$args[] = (string)$arg;
+				}
+			}
+			$output[] = \sprintf("#%d: %s(%s)", \count($output), $call, \implode(', ', $args));
+		}
+		return \implode(PHP_EOL, $output);
 	}
 
 }

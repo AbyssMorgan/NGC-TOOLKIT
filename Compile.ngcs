@@ -1,0 +1,86 @@
+@AppType NGC_SCRIPT 2.9.0
+<?php
+
+use Source\Compiler;
+
+require_once "src/Compiler.php";
+
+final class Compile {
+
+	private string $name = "Compile";
+
+	private string $app_name = 'NGC-TOOLKIT';
+
+	private string $app_version;
+
+	private Script $core;
+
+	private string $path;
+
+	public function __construct(Script $core, string $path){
+		$this->core = $core;
+		$this->path = $path;
+		$this->core->title($this->name);
+		$this->app_version = $this->get_app_version();
+	}
+
+	public function execute() : void {
+		$this->core->title("$this->app_name Builder v$this->app_version");
+
+		$input = $this->core->get_path("$this->path/includes");
+		$output = $this->core->get_path("$this->path/Build");
+		
+		$this->core->delete_files($output);
+
+		$this->compile($input, $output, $this->core->get_path("$output/{$this->app_name}-v{$this->app_version}-PHP-8.6.ngcp"), "8.6");
+		$this->compile($input, $output, $this->core->get_path("$output/{$this->app_name}-v{$this->app_version}-PHP-8.5.ngcp"), "8.5");
+		$this->compile($input, $output, $this->core->get_path("$output/{$this->app_name}-v{$this->app_version}-PHP-8.4.ngcp"), "8.4");
+
+		$this->core->pause("Operation done, press any key to back to menu");
+	}
+
+	private function compile(string $input, string $output, string $file_binary, string $php_version) : bool {
+		$this->core->mkdir($output);
+		$file_image = $this->core->get_path("$output/$this->app_name@$php_version.ngc-image");
+
+		$credits = \implode("\n", [
+			"/**",
+			" * $this->app_name v$this->app_version",
+			" *",
+			" * \xA9 2026 Abyss Morgan",
+			" *",
+			" * This application is free to use in both non-commercial and commercial projects.",
+			" * No attribution required, but appreciated.",
+			" */",
+		]);
+
+		$compiler = new Compiler($this->app_name);
+		if(!$compiler->compile($input, $file_image, $php_version)){
+			$this->core->echo("Failed build image \"$file_image\"");
+			return false;
+		}
+		
+		try {
+			if($compiler->make_executable($file_image, $file_binary, $php_version, $credits)){
+				$this->core->echo("Successfully build executable");
+			}
+		}
+		catch(Exception $e){
+			$this->core->echo("Failed build executable \"$file_binary\"");
+		}
+		$this->core->delete($file_image);
+		return true;
+	}
+
+	private function get_app_version() : string {
+		$content = \file_get_contents($this->core->get_path("$this->path/includes/App/Toolkit.php"));
+		\preg_match('/public string \$version = "(.+)";/', $content, $matches);
+		unset($content);
+		return \trim($matches[1]);
+	}
+
+}
+
+$tool = new Compile($this->core, $this->path);
+$tool->execute();
+?>

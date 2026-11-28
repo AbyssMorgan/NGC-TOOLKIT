@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.4 - Component
+ * NGC-TOOLKIT v3.0.0 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace NGC\Core;
 
-use FtpClient\FtpClient;
-use FtpClient\FtpException;
+use Libraries\FtpClient\FtpClient;
+use Libraries\FtpClient\FtpException;
 
 /**
  * This class provides a wrapper for FTP operations, simplifying common tasks

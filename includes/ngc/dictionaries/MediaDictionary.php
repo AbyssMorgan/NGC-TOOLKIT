@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.4 - Component
+ * NGC-TOOLKIT v3.0.0 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -93,7 +93,6 @@ trait MediaDictionary {
 		'psd',
 		'ras',
 		'sgi',
-		'svg',
 		'tga',
 		'tif',
 		'tiff',

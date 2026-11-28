@@ -62,7 +62,7 @@ class FaceDetector {
 	 * @param string $detection_data The path to the serialized detection data file.
 	 */
 	public function __construct(string $detection_data){
-		$this->detection_data = \unserialize(\file_get_contents($detection_data));
+		$this->detection_data = \unserialize(\gzuncompress(\file_get_contents($detection_data)));
 	}
 
 	/**

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.4 - Component
+ * NGC-TOOLKIT v3.0.0 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -12,9 +12,6 @@
 declare(strict_types=1);
 
 namespace NGC\Extensions;
-
-use Script;
-use Toolkit;
 
 /**
  * Class responsible for running .ngcs scripts
@@ -73,10 +70,10 @@ class Console {
 			$this->core->pause("Press any key to close");
 			return false;
 		}
-		$pos = \strpos($content, "<?");
+		$pos = \strpos($content, "\x3C\x3F");
 		$content = \substr($content, $pos);
 		\chdir($this->path);
-		eval(\str_replace(["?>", "<?php", "<?"], "", $content));
+		eval(\str_replace(["\x3F\x3E", "\x3C\x3F\x70\x68\x70", "\x3C\x3F"], "", $content));
 		\chdir($this->core->path);
 		return true;
 	}

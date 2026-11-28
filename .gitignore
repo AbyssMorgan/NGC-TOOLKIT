@@ -1,5 +1,4 @@
-Setup/*.exe
-Setup/*.gz
+Build/*.exe
+Build/*.ngcp
 NGC-TOOLKIT-CRASH-*.txt
 sync.ffs_db
-composer.lock

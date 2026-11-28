@@ -1,2 +1,4 @@
 *.ngcs linguist-language=PHP
-includes/data/magic.text binary
+*.bin binary
+*.zz binary
+*.gz-ini binary

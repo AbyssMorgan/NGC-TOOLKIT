@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v2.9.4 - Component
+ * NGC-TOOLKIT v3.0.0 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace NGC\Extensions;
 
-use Script;
-use Toolkit;
 use NGC\Core\IniFile;
 
 /**
