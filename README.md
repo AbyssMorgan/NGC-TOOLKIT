@@ -10,6 +10,7 @@ Windows/Linux interactive console tool for media
 - Microsoft Visual C++ Redistributable for Visual Studio 2019
 
 #### Requirements (Linux)
-- PHP 8.4 - 8.6 with extensions: php8.6-cli php8.6-bcmath php8.6-bz2 php8.6-curl php8.6-gd php8.6-intl php8.6-mbstring php8.6-sqlite3 php8.6-zip php8.6-imagick php8.6-fileinfo php8.6-readline
+- PHP 8.4 - 8.6 with required extensions: CLI, BCMath, BZip2, cURL, GD, Intl, mbstring, SQLite3, Zip, Fileinfo and Readline
+- Feature extensions: Imagick for media processing and face detection, FTP for FTP Tools, PDO MySQL for MySQL Tools
 - Required programs: ffmpeg, mkvtoolnix, imagemagick
 - Optional programs: [Movie Thumbnailer](https://www.videohelp.com/software/movie-thumbnailer)
