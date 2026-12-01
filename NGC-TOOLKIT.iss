@@ -1,6 +1,6 @@
 #define MyAppName "NGC-TOOLKIT"
 #define MyAppVersion "3.0.0"
-#define MyAppPHP "8.5"
+#define MyAppPHP "8.6"
 #define MyAppPublisher "Abyss Morgan"
 #define MyAppURL "https://github.com/AbyssMorgan"
 
@@ -35,7 +35,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "{#SourcePath}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}\Build\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\{#MyAppName}.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\Changelog.txt"; DestDir: "{app}"; Flags: ignoreversion
@@ -44,17 +44,21 @@ Source: "{#SourcePath}\Changelog.txt"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{userdesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"; WorkingDir: "{app}"; IconFilename: "{app}\{#MyAppName}.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
-
+Filename: "{sys}\cmd.exe"; \
+    Parameters: "/c """"{autopf}\NGC-UTILITIES\bin\ngcp.cmd"" ""{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"""""; \
+    WorkingDir: "{app}"; \
+    Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; \
+    Flags: 64bit nowait postinstall skipifsilent
+	
 [Registry]
 Root: HKCR; Subkey: ".ngcs"; ValueType: string; ValueName: ""; ValueData: "NGC.SCRIPT"; Flags: uninsdeletevalue
 Root: HKCR; Subkey: "NGC.SCRIPT"; ValueType: string; ValueName: ""; ValueData: "{#MyAppName} Script"; Flags: uninsdeletekey
 Root: HKCR; Subkey: "NGC.SCRIPT\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppName}.ico"""
 Root: HKCR; Subkey: "NGC.SCRIPT\shell"; Flags: uninsdeletekeyifempty
 Root: HKCR; Subkey: "NGC.SCRIPT\shell\open"; Flags: uninsdeletekeyifempty
-Root: HKCR; Subkey: "NGC.SCRIPT\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"" --script ""%1"" %*"
+Root: HKCR; Subkey: "NGC.SCRIPT\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{autopf}\NGC-UTILITIES\bin\ngcp.cmd"" ""{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"" --script ""%1"" %*"
 Root: HKCR; Subkey: "NGC.SCRIPT\shell\runas"; Flags: uninsdeletekey
-Root: HKCR; Subkey: "NGC.SCRIPT\shell\runas\command"; ValueType: string; ValueName: ""; ValueData: "cmd.exe /c """"{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"" --script ""%1"" %*"""""; Flags: uninsdeletevalue
+Root: HKCR; Subkey: "NGC.SCRIPT\shell\runas\command"; ValueType: string; ValueName: ""; ValueData: "cmd.exe /c """"{autopf}\NGC-UTILITIES\bin\ngcp.cmd"" ""{app}\{#MyAppName}-v{#MyAppVersion}-PHP-{#MyAppPHP}.ngcp"" --script ""%1"" %*"""""; Flags: uninsdeletevalue
 
 [Code]
 procedure DeleteOldFiles;

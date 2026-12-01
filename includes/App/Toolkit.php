@@ -220,37 +220,6 @@ final class Toolkit extends Core {
 					$check_for_updates = true;
 				}
 			}
-
-			$program_files = $this->get_variable("%PROGRAMFILES%");
-			$files = [
-				$this->get_path("$program_files/NGC-UTILITIES/php/8.2"),
-				$this->get_path("$program_files/NGC-UTILITIES/php/8.3"),
-				$this->get_path("$program_files/NGC-UTILITIES/php/8.4"),
-				//TODO delete php 8.5
-			];
-
-			$items = $this->get_folders($this->get_path("$program_files/NGC-UTILITIES/core"), false, false);
-			foreach($items as $item){
-				if(\pathinfo($item, PATHINFO_BASENAME) != $this->utilities_version){
-					\array_push($files, $item);
-				}
-			}
-
-			foreach($files as $file){
-				if(!\file_exists($file)) continue;
-				if(!$this->is_admin()){
-					$this->echo();
-					$this->echo("Please run once NGC-TOOLKIT as administrator for remove old NGC-UTILITIES files");
-					$this->echo();
-					$this->pause();
-					$this->close(false);
-					return;
-				}
-				$this->rrmdir($file, false);
-				if(\str_contains($file, "php")){
-					$this->delete($this->get_path(\pathinfo($file, PATHINFO_DIRNAME)."/".\pathinfo($file, PATHINFO_BASENAME).".ini"), false);
-				}
-			}
 		}
 		if($changed){
 			$this->config->save();

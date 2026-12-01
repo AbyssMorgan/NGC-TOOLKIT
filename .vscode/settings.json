@@ -16,7 +16,7 @@
 		"imagick",
 		"opcache"
 	],
-	"php.version": "8.5",
+	"php.version": "8.6",
 	"php.problems.exclude": {
 		"*": [7001, 7103]
 	}

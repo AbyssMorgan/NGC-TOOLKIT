@@ -154,7 +154,7 @@ class Core {
 	 * Version of utilities.
 	 * @var string
 	 */
-	public string $utilities_version = "1.4.0";
+	public string $utilities_version = "1.5.0";
 
 	/**
 	 * Current console title.
@@ -240,7 +240,11 @@ class Core {
 		$this->arguments = \array_map(function(string $arg) : string {
 			return \rtrim($arg, "\r\n");
 		}, \array_values($arguments));
-		$this->path = \realpath($this->get_path(__DIR__."/../../.."));
+		if(isset($GLOBALS['NGC_BINARY'])){
+			$this->path = \realpath(__DIR__);
+		} else {
+			$this->path = \realpath($this->get_path(__DIR__."/../../.."));
+		}
 		if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
 			$this->device_null = 'nul';
 		} else {
@@ -424,11 +428,11 @@ class Core {
 	 * Clears the console screen and displays the application logo if available.
 	 */
 	public function clear() : void {
-		if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
-			\popen('cls', 'w');
-		} else {
-			\system('clear');
-		}
+		// if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
+		// 	\popen('cls', 'w');
+		// } else {
+		// 	\system('clear');
+		// }
 		if(!empty($this->logo)){
 			$this->echo($this->logo);
 		} else {

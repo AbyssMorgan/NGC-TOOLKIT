@@ -1,4 +1,4 @@
-@AppType NGC_SCRIPT 2.9.0
+@AppType NGC_SCRIPT 3.0.0
 <?php
 
 use Source\Compiler;
@@ -13,11 +13,11 @@ final class Compile {
 
 	private string $app_version;
 
-	private Script $core;
+	private object $core;
 
 	private string $path;
 
-	public function __construct(Script $core, string $path){
+	public function __construct(object $core, string $path){
 		$this->core = $core;
 		$this->path = $path;
 		$this->core->title($this->name);
