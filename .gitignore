@@ -1,4 +1,4 @@
-Setup/*.exe
+Build/*.exe
 Build/*.ngcp
 NGC-TOOLKIT-CRASH-*.txt
 sync.ffs_db

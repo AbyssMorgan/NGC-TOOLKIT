@@ -428,11 +428,11 @@ class Core {
 	 * Clears the console screen and displays the application logo if available.
 	 */
 	public function clear() : void {
-		// if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
-		// 	\popen('cls', 'w');
-		// } else {
-		// 	\system('clear');
-		// }
+		if($this->get_system_type() == SYSTEM_TYPE_WINDOWS){
+			\popen('cls', 'w');
+		} else {
+			\system('clear');
+		}
 		if(!empty($this->logo)){
 			$this->echo($this->logo);
 		} else {
