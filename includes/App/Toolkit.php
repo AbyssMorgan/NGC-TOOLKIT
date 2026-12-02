@@ -302,6 +302,7 @@ final class Toolkit extends Core {
 				break;
 			}
 			case '--script': {
+				$this->logo = '';
 				$path = $this->arguments[0] ?? '';
 				if(empty($path)){
 					$this->print_help([
