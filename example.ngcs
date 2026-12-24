@@ -1,4 +1,4 @@
-@AppType NGC_SCRIPT 3.0.0
+@AppType NGC_SCRIPT 3.0.1
 <?php
 	$this->core->title("My script");
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v3.0.0 - Component
+ * NGC-TOOLKIT v3.0.1 - Component
  *
  * © 2026 Abyss Morgan
  *
@@ -40,7 +40,7 @@ final class Toolkit extends Core {
 	public string $app_data;
 	public bool $abort = false;
 	public string $app_name = "NGC-TOOLKIT";
-	public string $version = "3.0.0";
+	public string $version = "3.0.1";
 	public AppStorage $storage;
 	public MediaFunctions $media;
 	public IniFile $config_default;

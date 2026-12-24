@@ -1,7 +1,7 @@
 <?php
 
 /**
- * NGC-TOOLKIT v3.0.0 - Component
+ * NGC-TOOLKIT v3.0.1 - Component
  *
  * © 2026 Abyss Morgan
  *

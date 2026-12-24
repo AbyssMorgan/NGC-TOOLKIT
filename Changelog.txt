@@ -1,3 +1,6 @@
+v3.0.1:
+- Added HTTP3 into NGC\Core\Request
+
 v3.0.0:
 - Changed program architecture to NGCP
 - Update NGC-UTILITIES v1.5.0:

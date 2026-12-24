@@ -6,7 +6,7 @@ Windows/Linux interactive console tool for media
 - [Wiki](https://github.com/AbyssMorgan/NGC-TOOLKIT/wiki)
 
 #### Requirements (Windows)
-- Operating system: Windows 7, 8, 8.1, 10, 11
+- Operating system: Windows 10-11, Windows Server 2016-2025
 - Microsoft Visual C++ Redistributable for Visual Studio 2019
 
 #### Requirements (Linux)
