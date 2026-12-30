@@ -41,7 +41,8 @@ final class Compile {
 
 	private function compile(string $input, string $output, string $file_binary, string $php_version) : bool {
 		$this->core->mkdir($output);
-		$file_image = $this->core->get_path("$output/$this->app_name@$php_version.ngc-image");
+		$file_image = $this->core->get_path("$output/{$this->app_name}-v{$this->app_version}-PHP-$php_version.ngc-image");
+		$this->core->delete($file_image);
 
 		$credits = \implode("\n", [
 			"/**",
@@ -68,7 +69,7 @@ final class Compile {
 		catch(Exception $e){
 			$this->core->echo("Failed build executable \"$file_binary\"");
 		}
-		$this->core->delete($file_image);
+		
 		return true;
 	}
 

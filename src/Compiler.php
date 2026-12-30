@@ -137,6 +137,9 @@ final class Compiler {
 		}
 		if(!\file_exists($loader)) throw new Exception("Loader \"$loader\" not found");
 
+		$image_hash = \strtoupper(\hash_file("sha3-256", $file_image, false));
+		$image_length = "0x".\sprintf("%08X", \filesize($file_image));
+
 		$escape_data = [
 			"\x3C\x3F\x70\x68\x70",
 			"\x3F\x3E",
@@ -173,6 +176,11 @@ final class Compiler {
 			"\x3C\x3F\x70\x68\x70",
 			$credits,
 			"declare(strict_types=1);",
+			"/*",
+			" * Container Type:     NGC-IMAGE 0.0.2",
+			" * Container SHA3-256: $image_hash",
+			" * Container Length:   $image_length",
+			" */",
 			"eval(\"$pre_loader_code\");",
 			"__halt_compiler();",
 			"\x3F\x3E\n",
