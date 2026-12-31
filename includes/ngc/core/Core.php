@@ -2026,6 +2026,7 @@ class Core {
 			if($item === '.' || $item === '..') continue;
 			$full_path = $dir.DIRECTORY_SEPARATOR.$item;
 			if(!$follow_symlinks && \is_link($full_path)) continue;
+			if(!\file_exists($full_path)) continue;
 			if(\is_dir($full_path)){
 				if(!$recursive) continue;
 				$this->scan_dir_safe_extension_process_files($full_path, $callback, $counter, $include_extensions, $exclude_extensions, $name_filters, $case_sensitive, $recursive, $follow_symlinks);
