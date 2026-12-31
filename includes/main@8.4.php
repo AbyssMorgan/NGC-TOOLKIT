@@ -3,7 +3,7 @@
 /**
  * NGC-VOLUME-MANAGER - Component
  *
- * Copyright © 2026 Abyss Morgan, all right reserved.
+ * Copyright © 2027 Abyss Morgan, all right reserved.
  *
  * Distribution and sale by unauthorized persons prohibited.
  */

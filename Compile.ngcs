@@ -48,7 +48,7 @@ final class Compile {
 			"/**",
 			" * $this->app_name v$this->app_version",
 			" *",
-			" * \xA9 2026 Abyss Morgan",
+			" * \xA9 2027 Abyss Morgan",
 			" *",
 			" * This application is free to use in both non-commercial and commercial projects.",
 			" * No attribution required, but appreciated.",

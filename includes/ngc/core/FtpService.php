@@ -3,7 +3,7 @@
 /**
  * NGC-TOOLKIT v3.0.1 - Component
  *
- * © 2026 Abyss Morgan
+ * © 2027 Abyss Morgan
  *
  * This component is free to use in both non-commercial and commercial projects.
  * No attribution required, but appreciated.
